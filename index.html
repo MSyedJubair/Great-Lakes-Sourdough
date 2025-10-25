@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great Lakes Sourdough - Master the Art of Sourdough</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#1a1a1a',
+                        'brand-darker': '#111111',
+                        'brand-light': '#f2f2f2',
+                        'brand-accent': '#d9b382',
+                        'brand-accent-hover': '#c8a16d',
+                        'brand-mid-grey': '#6b6b6b',
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Open Sans"', 'sans-serif'],
+                    },
+                    minHeight: {
+                        'screen-75': '75vh',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #f2f2f2;
+            font-family: "Open Sans", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Playfair Display", serif;
+        }
+        
+        /* Subtle fade-in on scroll animation */
+        .reveal-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transition-delay: 0.1s;
+        }
+        
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle background texture */
+        .textured-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236b6b6b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light font-sans">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-brand-dark/80 backdrop-blur-md sticky top-0 z-50 w-full transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="text-2xl font-display font-bold text-white transition-colors hover:text-brand-accent">
+                Great Lakes Sourdough
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#classes" class="text-brand-light transition-colors hover:text-brand-accent">Classes</a>
+                <a href="#shop" class="text-brand-light transition-colors hover:text-brand-accent">Shop</a>
+                <a href="#journey" class="text-brand-light transition-colors hover:text-brand-accent">Our Journey</a>
+                <a href="#blog" class="text-brand-light transition-colors hover:text-brand-accent">Blog</a>
+                <a href="#contact" class="text-brand-light transition-colors hover:text-brand-accent">Contact</a>
+                <a href="#classes" class="ml-4 px-5 py-2 bg-brand-accent text-brand-dark font-semibold rounded-full transition-all duration-300 hover:bg-brand-accent-hover hover:shadow-lg transform hover:-translate-y-0.5">
+                    Book a Class
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+                <svg id="menu-open-icon" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+                <svg id="menu-close-icon" class="w-7 h-7 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-darker shadow-xl absolute w-full top-full left-0">
+            <a href="#classes" class="block px-8 py-4 text-brand-light transition-colors hover:bg-brand-mid-grey/20">Classes</a>
+            <a href="#shop" class="block px-8 py-4 text-brand-light transition-colors hover:bg-brand-mid-grey/20">Shop</a>
+            <a href="#journey" class="block px-8 py-4 text-brand-light transition-colors hover:bg-brand-mid-grey/20">Our Journey</a>
+            <a href="#blog" class="block px-8 py-4 text-brand-light transition-colors hover:bg-brand-mid-grey/20">Blog</a>
+            <a href="#contact" class="block px-8 py-4 text-brand-light transition-colors hover:bg-brand-mid-grey/20">Contact</a>
+            <a href="#classes" class="block px-8 py-4 m-4 bg-brand-accent text-brand-dark text-center font-semibold rounded-full transition-all duration-300 hover:bg-brand-accent-hover">
+                Book a Class
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen min-h-[650px] flex items-center justify-center text-center text-white overflow-hidden">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://placehold.co/1920x1080/453a2a/332a1f?text=Artisan+Sourdough+Loaf" 
+                     alt="A beautiful artisan sourdough loaf with a dark, cracked crust"
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/60"></div>
+            </div>
+            
+            <div class="relative z-10 p-6 max-w-3xl mx-auto reveal-fade-in">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-display font-bold leading-tight">
+                    Master the Art of Sourdough
+                </h1>
+                <p class="text-lg md:text-2xl mt-6 text-brand-light max-w-2xl mx-auto">
+                    Hands-on classes, premium starters, and artisan tools for the passionate home baker.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#classes" class="px-8 py-3 bg-brand-accent text-brand-dark text-lg font-semibold rounded-full transition-all duration-300 hover:bg-brand-accent-hover hover:shadow-lg transform hover:-translate-y-0.5">
+                        Join a Class
+                    </a>
+                    <a href="#shop" class="px-8 py-3 bg-transparent border-2 border-brand-accent text-brand-accent text-lg font-semibold rounded-full transition-all duration-300 hover:bg-brand-accent hover:text-brand-dark">
+                        Order a Starter
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-24 bg-brand-darker textured-bg" id="journey">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-5 gap-12 items-center">
+                    <div class="lg:col-span-2 reveal-fade-in">
+                        <span class="text-brand-accent font-semibold">Why Bake With Us?</span>
+                        <h2 class="text-4xl md:text-5xl font-display text-white mt-2 mb-6">
+                            From Starter to Perfect Loaf
+                        </h2>
+                        <p class="text-lg text-brand-light leading-relaxed">
+                            We believe baking is more than a recipe—it's a craft. Our classes are small, friendly, and hands-on, designed to give you the confidence to create beautiful, delicious sourdough right in your own kitchen.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-3 grid sm:grid-cols-2 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="reveal-fade-in" style="transition-delay: 0.2s;">
+                            <div class="bg-brand-dark p-6 rounded-lg shadow-lg border-l-4 border-brand-accent">
+                                <!-- Icon -->
+                                <svg class="w-10 h-10 text-brand-accent mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.31h5.513c.472 0 .722.583.336.885l-4.47 3.251a.563.563 0 00-.18.528l1.7 5.161a.563.563 0 01-.82.623l-4.47-3.251a.563.563 0 00-.65 0l-4.47 3.251a.563.563 0 01-.82-.623l1.7-5.161a.563.563 0 00-.18-.528l-4.47-3.251a.563.563 0 01.336-.886h5.513a.563.563 0 00.475-.31l2.125-5.112z" /></svg>
+                                <h3 class="text-2xl font-display text-white mb-2">Expert Guidance</h3>
+                                <p class="text-brand-light">Learn time-tested techniques from experienced artisan bakers in a supportive setting.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="reveal-fade-in" style="transition-delay: 0.3s;">
+                            <div class="bg-brand-dark p-6 rounded-lg shadow-lg border-l-4 border-brand-accent">
+                                <!-- Icon -->
+                                <svg class="w-10 h-10 text-brand-accent mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.83-5.83M11.42 15.17l-4.95-4.95c-.18-.18-.38-.35-.59-.51m-3.49.814l-1.59-1.59a1.875 1.875 0 010-2.65l4.5-4.5a1.875 1.875 0 012.65 0l1.59 1.59m-3.49.814A5.25 5.25 0 0012 10.5M11.42 15.17l4.95 4.95c.18.18.38.35.59.51m3.49-.814l1.59 1.59a1.875 1.875 0 010 2.65l-4.5 4.5a1.875 1.875 0 01-2.65 0l-1.59-1.59m3.49-.814A5.25 5.25 0 0012 13.5" /></svg>
+                                <h3 class="text-2xl font-display text-white mb-2">Hands-On & Friendly</h3>
+                                <p class="text-brand-light">Our classes are interactive and designed for all skill levels. Get your hands in the dough!</p>
+                            </div>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="reveal-fade-in" style="transition-delay: 0.4s;">
+                            <div class="bg-brand-dark p-6 rounded-lg shadow-lg border-l-4 border-brand-accent">
+                                <!-- Icon -->
+                                <svg class="w-10 h-10 text-brand-accent mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+                                <h3 class="text-2xl font-display text-white mb-2">Premium Tools</h3>
+                                <p class="text-brand-light">Start baking with confidence using our curated starters, kits, and professional-grade tools.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="reveal-fade-in" style="transition-delay: 0.5s;">
+                            <div class="bg-brand-dark p-6 rounded-lg shadow-lg border-l-4 border-brand-accent">
+                                <!-- Icon -->
+                                <svg class="w-10 h-10 text-brand-accent mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-4.682 2.72a.75.75 0 01-1.06 0l-5.69-5.69a.75.75 0 010-1.06l5.69-5.69a.75.75 0 011.06 0l5.69 5.69a.75.75 0 010 1.06l-5.69 5.69z" /></svg>
+                                <h3 class="text-2xl font-display text-white mb-2">Community Support</h3>
+                                <p class="text-brand-light">Join our baking family and get support, tips, and inspiration long after your class ends.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Offerings Section -->
+        <section class="py-24 bg-brand-dark" id="classes">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-display text-center mb-16 text-white reveal-fade-in">
+                    Our Signature Offerings
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Offering 1 -->
+                    <div class="bg-brand-darker rounded-lg overflow-hidden shadow-2xl flex flex-col transform transition-all duration-300 hover:scale-105 reveal-fade-in" style="transition-delay: 0.1s;">
+                        <img src="https://placehold.co/600x400/8c6d4e/f2f2f2?text=Intro+to+Sourdough" alt="Students in a sourdough class" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-display text-white mb-2">Intro to Sourdough</h3>
+                            <p class="text-brand-light mb-4 flex-grow">Our foundational class. Master your starter, mixing, shaping, and baking your first perfect loaf.</p>
+                            <a href="#" class="inline-block mt-auto text-brand-accent font-semibold transition-colors hover:text-brand-accent-hover">Learn More &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Offering 2 -->
+                    <div class="bg-brand-darker rounded-lg overflow-hidden shadow-2xl flex flex-col transform transition-all duration-300 hover:scale-105 reveal-fade-in" style="transition-delay: 0.2s;">
+                        <img src="https://placehold.co/600x400/7a5c3d/f2f2f2?text=Bread+%26+Pizza" alt="Sourdough pizza dough" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-display text-white mb-2">Bread & Pizza Dough</h3>
+                            <p class="text-brand-light mb-4 flex-grow">Take your skills further. Learn to adapt your starter for rustic loaves, focaccia, and artisan pizza.</p>
+                            <a href="#" class="inline-block mt-auto text-brand-accent font-semibold transition-colors hover:text-brand-accent-hover">Book This Class &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Offering 3 -->
+                    <div class="bg-brand-darker rounded-lg overflow-hidden shadow-2xl flex flex-col transform transition-all duration-300 hover:scale-105 reveal-fade-in" style="transition-delay: 0.3s;">
+                        <img src="https://placehold.co/600x400/c8a16d/333333?text=Active+Starter" alt="A jar of active sourdough starter" class="w-full h-56 object-cover" id="shop">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-display text-white mb-2">Live Sourdough Starter</h3>
+                            <p class="text-brand-light mb-4 flex-grow">Our robust, 100-year-old heirloom starter, ready to bake. Shipped live to your door.</p>
+                            <a href="#" class="inline-block mt-auto text-brand-accent font-semibold transition-colors hover:text-brand-accent-hover">Order Starter &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Offering 4 -->
+                    <div class="bg-brand-darker rounded-lg overflow-hidden shadow-2xl flex flex-col transform transition-all duration-300 hover:scale-105 reveal-fade-in" style="transition-delay: 0.4s;">
+                        <img src="https://placehold.co/600x400/6b6b6b/f2f2f2?text=Artisan+Tool+Kit" alt="Artisan baking tools" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-display text-white mb-2">Artisan Tool Kits</h3>
+                            <p class="text-brand-light mb-4 flex-grow">Everything you need: banneton, dough whisk, bench scraper, and lame. Curated by bakers, for bakers.</p>
+                            <a href="#" class="inline-block mt-auto text-brand-accent font-semibold transition-colors hover:text-brand-accent-hover">Shop Tools &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-24 bg-brand-darker textured-bg">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <h2 class="text-4xl md:text-5xl font-display text-center mb-16 text-white reveal-fade-in">
+                    Hear From Our Bakers
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-brand-dark p-8 rounded-lg shadow-lg border-t-4 border-brand-accent reveal-fade-in" style="transition-delay: 0.1s;">
+                        <div class="flex text-brand-accent mb-4">
+                            <!-- Star Icons -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <!-- (Repeat 4 more times) -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="text-lg italic text-brand-light mb-6">"I went from a sourdough skeptic to baking weekly loaves my family loves. The Intro class was the perfect start—clear, fun, and so rewarding!"</p>
+                        <p class="font-semibold text-white">- Sarah J., Chicago</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-brand-dark p-8 rounded-lg shadow-lg border-t-4 border-brand-accent reveal-fade-in" style="transition-delay: 0.2s;">
+                        <div class="flex text-brand-accent mb-4">
+                            <!-- 5 Stars -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <p class="text-lg italic text-brand-light mb-6">"The starter I ordered is incredibly active and resilient. My bread has never had better flavor or oven spring. Plus, the tool kit is top-quality."</p>
+                        <p class="font-semibold text-white">- Michael B., Grand Rapids</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section class="py-24 bg-brand-dark" id="blog">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-display text-center mb-16 text-white reveal-fade-in">
+                    From Our Kitchen
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="reveal-fade-in" style="transition-delay: 0.1s;">
+                        <img src="https://placehold.co/600x600/a17c4a/f2f2f2?text=Crumb+Shot" alt="Sourdough crumb shot" class="aspect-square object-cover rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-brand-accent/20">
+                    </div>
+                    <div class="reveal-fade-in" style="transition-delay: 0.2s;">
+                        <img src="https://placehold.co/600x600/63482e/f2f2f2?text=Hands+Shaping+Dough" alt="Hands shaping dough" class="aspect-square object-cover rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-brand-accent/20">
+                    </div>
+                    <div class="reveal-fade-in" style="transition-delay: 0.3s;">
+                        <img src="https://placehold.co/600x600/d9b382/333333?text=Happy+Student+with+Loaf" alt="Happy student holding a loaf" class="aspect-square object-cover rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-brand-accent/20">
+                    </div>
+                    <div class="reveal-fade-in" style="transition-delay: 0.4s;">
+                        <img src="https://placehold.co/600x600/453a2a/f2f2f2?text=Fresh+from+Oven" alt="Loaf fresh from the oven" class="aspect-square object-cover rounded-lg shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-brand-accent/20">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription / Community Invite -->
+        <section class="py-24 bg-brand-accent text-brand-dark">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-display mb-6 reveal-fade-in">
+                    Join Our Baking Community
+                </h2>
+                <p class="text-lg text-brand-darker mb-10 reveal-fade-in" style="transition-delay: 0.1s;">
+                    Get baking stories, slow-living rituals, and <strong>10% off</strong> your first class or order.
+                </p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto reveal-fade-in" style="transition-delay: 0.2s;">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email address" 
+                        required
+                        class="flex-grow p-4 rounded-full text-gray-900 bg-white/80 placeholder-gray-600 focus:outline-none focus:ring-4 focus:ring-brand-dark/20 transition-all duration-300"
+                    >
+                    <button 
+                        type="submit" 
+                        class="px-8 py-4 bg-brand-dark text-white font-semibold rounded-full transition-all duration-300 hover:bg-black/80 hover:shadow-lg transform hover:-translate-y-0.5"
+                    >
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-20 bg-brand-darker text-brand-light" id="contact">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <!-- Column 1: Brand -->
+            <div class="md:col-span-2">
+                <a href="#" class="text-2xl font-display font-bold text-white mb-4 block">
+                    Great Lakes Sourdough
+                </a>
+                <p class="text-brand-mid-grey max-w-md">
+                    Teaching the craft of artisan sourdough baking. Join our classes, shop our tools, and become part of a community passionate about real bread.
+                </p>
+            </div>
+            
+            <!-- Column 2: Links -->
+            <div>
+                <h4 class="text-xl font-display text-white mb-4">Explore</h4>
+                <ul class="space-y-2">
+                    <li><a href="#journey" class="text-brand-mid-grey transition-colors hover:text-brand-accent">Our Journey</a></li>
+                    <li><a href="#classes" class="text-brand-mid-grey transition-colors hover:text-brand-accent">Classes</a></li>
+                    <li><a href="#shop" class="text-brand-mid-grey transition-colors hover:text-brand-accent">Shop</a></li>
+                    <li><a href="#blog" class="text-brand-mid-grey transition-colors hover:text-brand-accent">Blog</a></li>
+                    <li><a href="#" class="text-brand-mid-grey transition-colors hover:text-brand-accent">Contact Us</a></li>
+                    <li><a href="#" class="text-brand-mid-grey transition-colors hover:text-brand-accent">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <!-- Column 3: Social -->
+            <div>
+                <h4 class="text-xl font-display text-white mb-4">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <!-- Instagram -->
+                    <a href="#" class="text-brand-mid-grey transition-colors hover:text-brand-accent" aria-label="Instagram">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0 1.441c-3.141 0-3.499.012-4.71.069-2.734.124-3.814 1.2-3.938 3.938-.057 1.211-.069 1.57-.069 4.71s.012 3.499.069 4.71c.124 2.734 1.2 3.814 3.938 3.938 1.211.057 1.57.069 4.71.069s3.499-.012 4.71-.069c2.734-.124 3.814-1.2 3.938-3.938.057-1.211.069-1.57.069-4.71s-.012-3.499-.069-4.71c-.124-2.734-1.2-3.814-3.938-3.938-1.211-.057-1.57-.069-4.71-.069zm0 2.919c-3.04 0-5.506 2.466-5.506 5.506s2.466 5.506 5.506 5.506 5.506-2.466 5.506-5.506-2.466-5.506-5.506-5.506zm0 8.917c-1.903 0-3.417-1.514-3.417-3.417s1.514-3.417 3.417-3.417 3.417 1.514 3.417 3.417-1.514 3.417-3.417 3.417zm4.805-8.318c-.75 0-1.36-.61-1.36-1.36s.61-1.36 1.36-1.36 1.36.61 1.36 1.36-.61 1.36-1.36 1.36z"></path></svg>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="#" class="text-brand-mid-grey transition-colors hover:text-brand-accent" aria-label="Facebook">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="#" class="text-brand-mid-grey transition-colors hover:text-brand-accent" aria-label="YouTube">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-brand-mid-grey/20 text-center">
+            <p class="text-brand-mid-grey">&copy; 2025 Great Lakes Sourdough. All Rights Reserved. Crafted with ❤️.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    openIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+            
+            // --- Close mobile menu on link click ---
+            if (mobileMenu) {
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        openIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    });
+                });
+            }
+
+            // --- Sticky Header Shadow on Scroll ---
+            const header = document.getElementById('header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 10) {
+                        header.classList.add('shadow-xl', 'bg-brand-dark');
+                    } else {
+                        header.classList.remove('shadow-xl', 'bg-brand-dark');
+                    }
+                });
+            }
+            
+            // --- Scroll Animation Observer ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% of the element is visible
+                rootMargin: "0px 0px -50px 0px" // Start animation a bit before it's fully in view
+            });
+
+            document.querySelectorAll('.reveal-fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
